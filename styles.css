@@ -16,7 +16,7 @@
   --surface: #ffffff;      /* cards and plans */
   --ink: #0c1220;          /* primary text, dark sections */
   --ink-2: #1e293b;        /* headings on paper */
-  --muted: #475569;        /* secondary text on paper and surface: 7.6:1 */
+  --muted: #475569;        /* secondary text: 6.8:1 on paper, 7.6:1 on surface */
   --rule: #d6d3cc;        /* hairlines and borders (decorative, not text) */
   --night: #0c1220;        /* hero and chart background */
   --night-2: #151f35;
