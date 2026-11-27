@@ -19,7 +19,8 @@ Requirements: `git`, `gh` (GitHub CLI) logged in as an account that can create p
 git clone https://github.com/TLNKhanh/nimbusflow.git
 cd nimbusflow
 
-# Option A: enable Pages through the API (one call, idempotent to re-run as PUT)
+# Option A: enable Pages through the API. Run once; a second POST returns an error
+# because Pages already exists. Check first with: gh api repos/TLNKhanh/nimbusflow/pages
 gh api -X POST repos/TLNKhanh/nimbusflow/pages -f 'source[branch]=main' -f 'source[path]=/'
 
 # Option B: Settings > Pages > Build and deployment > Source: "Deploy from a branch",
