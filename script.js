@@ -1,144 +1,258 @@
+/* NimbusFlow — page behaviour.
+   One IIFE, no globals. Each module is a function that owns its own DOM lookups and listeners,
+   and fails silently when its elements are missing, so the page still works on partial markup. */
 (function () {
-  const dict = {
-    en: {
-      skip: "Skip to content", navFeatures: "Features", navInsights: "Insights", navPricing: "Pricing",
-      langLabel: "Language", ctaStart: "Start free", ctaTour: "See how it works",
-      heroEyebrow: "Automation for operations teams",
-      heroTitle: "Your workflows run on schedule. Your team hears about the exceptions.",
-      heroLede: "NimbusFlow connects the tools you already use, runs jobs on a schedule or on events, and posts to Slack or email only when a number drifts out of range.",
-      heroCaption: "Nightly sync: 14,209 orders reconciled, 3 flagged for review.",
-      featTitle: "Built for the messy middle between tools",
-      f1h: "Threshold alerts", f1p: "Set a band around any metric. You get one message when it leaves the band, not one per run.",
-      f2h: "Timezone-aware schedules", f2p: "Run the Berlin invoice export at 06:00 CET and the Dubai stock count at 06:00 GST, from one workflow.",
-      f3h: "Run history you can audit", f3p: "Every step stores its input and output hash, so you can show an auditor exactly what changed and when.",
-      insTitle: "Weekly run volume", insEmptyBtn: "Show empty state", insShowBtn: "Show sample data",
-      insEmpty: "No runs in this period yet. Connect a source to see volume here.",
-      insDesc: "Bar chart of successful and failed workflow runs for the last seven days.",
-      priceTitle: "Start with the free plan", planFree: "Free", planFreeP: "2 workflows, 1,000 runs a month, email alerts.",
-      planTeam: "Team", planTeamP: "Unlimited workflows, Slack alerts, 90-day audit log.", perMonth: "/ month",
-      stressTitle: "Product name stress sample",
-      stressName: "Nightly reconciliation for multi-region Shopify and Stripe settlements, EU/UK/US",
-      stressBody: "Runs at 02:30 local time for each region and writes a diff to Google Sheets.",
-      stressBtn: "Schedule Abrechnungsabgleich für alle Regionen",
-      footerNote: "Hosted on GitHub Pages."
-    },
-    de: {
-      skip: "Zum Inhalt springen", navFeatures: "Funktionen", navInsights: "Auswertungen", navPricing: "Preise",
-      langLabel: "Sprache", ctaStart: "Kostenlos starten", ctaTour: "So funktioniert es",
-      heroEyebrow: "Automatisierung für Betriebsteams",
-      heroTitle: "Ihre Workflows laufen nach Zeitplan. Ihr Team erfährt nur von Ausnahmen.",
-      heroLede: "NimbusFlow verbindet die Tools, die Sie bereits nutzen, startet Jobs nach Zeitplan oder Ereignis und meldet sich in Slack oder per E-Mail erst, wenn eine Kennzahl aus dem Rahmen läuft.",
-      heroCaption: "Nächtlicher Abgleich: 14.209 Bestellungen abgeglichen, 3 zur Prüfung markiert.",
-      featTitle: "Gebaut für die Lücken zwischen Ihren Tools",
-      f1h: "Schwellenwert-Alarme", f1p: "Legen Sie einen Korridor für jede Kennzahl fest. Sie erhalten eine Meldung, wenn er verlassen wird, nicht bei jedem Lauf.",
-      f2h: "Zeitzonenbewusste Pläne", f2p: "Export der Berliner Rechnungen um 06:00 MEZ und Lagerzählung in Dubai um 06:00 GST, aus einem Workflow.",
-      f3h: "Prüfbarer Laufverlauf", f3p: "Jeder Schritt speichert Ein- und Ausgabe-Hash, damit Sie einem Prüfer genau zeigen können, was sich wann geändert hat.",
-      insTitle: "Laufvolumen dieser Woche", insEmptyBtn: "Leerzustand anzeigen", insShowBtn: "Beispieldaten anzeigen",
-      insEmpty: "In diesem Zeitraum gibt es noch keine Läufe. Verbinden Sie eine Quelle, um das Volumen zu sehen.",
-      insDesc: "Balkendiagramm erfolgreicher und fehlgeschlagener Workflow-Läufe der letzten sieben Tage.",
-      priceTitle: "Mit dem kostenlosen Tarif starten", planFree: "Kostenlos", planFreeP: "2 Workflows, 1.000 Läufe im Monat, E-Mail-Alarme.",
-      planTeam: "Team", planTeamP: "Unbegrenzte Workflows, Slack-Alarme, 90 Tage Auditprotokoll.", perMonth: "/ Monat",
-      stressTitle: "Stresstest Produktname",
-      stressName: "Nächtlicher Abgleich mehrregionaler Shopify- und Stripe-Abrechnungen, EU/UK/US",
-      stressBody: "Läuft um 02:30 Ortszeit für jede Region und schreibt die Differenz nach Google Sheets.",
-      stressBtn: "Schedule Abrechnungsabgleich für alle Regionen",
-      footerNote: "Gehostet auf GitHub Pages."
-    },
-    ar: {
-      skip: "انتقل إلى المحتوى", navFeatures: "الميزات", navInsights: "التحليلات", navPricing: "الأسعار",
-      langLabel: "اللغة", ctaStart: "ابدأ مجانًا", ctaTour: "شاهد كيف يعمل",
-      heroEyebrow: "أتمتة لفرق العمليات",
-      heroTitle: "تعمل سير عملك حسب الجدول، ويعلم فريقك بالاستثناءات فقط.",
-      heroLede: "يربط NimbusFlow الأدوات التي تستخدمها، ويشغّل المهام حسب جدول زمني أو حدث، ويرسل تنبيهات إلى Slack أو البريد الإلكتروني فقط عندما يخرج رقم عن النطاق.",
-      heroCaption: "المزامنة الليلية: تمت تسوية 14,209 طلبًا، وتم وضع 3 للمراجعة.",
-      featTitle: "صُمّم للفجوات بين أدواتك",
-      f1h: "تنبيهات العتبات", f1p: "حدد نطاقًا لأي مقياس. تحصل على رسالة واحدة عند خروجه من النطاق، لا رسالة لكل تشغيل.",
-      f2h: "جداول تراعي المناطق الزمنية", f2p: "نفّذ تصدير فواتير برلين عند 06:00 بتوقيت وسط أوروبا، وجرد دبي عند 06:00 بتوقيت الخليج، من سير عمل واحد.",
-      f3h: "سجل تشغيل قابل للتدقيق", f3p: "تخزن كل خطوة تجزئة المدخلات والمخرجات، لتُظهر للمدقق بالضبط ما الذي تغيّر ومتى.",
-      insTitle: "حجم التشغيل الأسبوعي", insEmptyBtn: "عرض الحالة الفارغة", insShowBtn: "عرض بيانات تجريبية",
-      insEmpty: "لا توجد عمليات تشغيل في هذه الفترة بعد. اربط مصدرًا لرؤية الحجم هنا.",
-      insDesc: "مخطط أعمدة لعمليات سير العمل الناجحة والفاشلة خلال الأيام السبعة الماضية.",
-      priceTitle: "ابدأ بالخطة المجانية", planFree: "مجاني", planFreeP: "سيرا عمل، و1,000 تشغيل شهريًا، وتنبيهات بالبريد.",
-      planTeam: "الفريق", planTeamP: "سير عمل غير محدود، وتنبيهات Slack، وسجل تدقيق لمدة 90 يومًا.", perMonth: "/ شهريًا",
-      stressTitle: "عينة اختبار طول اسم المنتج",
-      stressName: "مطابقة ليلية لتسويات Shopify وStripe متعددة المناطق، EU/UK/US",
-      stressBody: "يعمل الساعة 02:30 بالتوقيت المحلي لكل منطقة ويكتب الفروقات إلى Google Sheets.",
-      stressBtn: "Schedule Abrechnungsabgleich für alle Regionen",
-      footerNote: "مستضاف على GitHub Pages."
-    }
-  };
+  "use strict";
 
-  const html = document.documentElement;
-  const select = document.getElementById("lang");
-
-  function applyLang(code) {
-    const t = dict[code] || dict.en;
-    html.lang = code;
-    html.dir = code === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      const key = el.getAttribute("data-i18n");
-      if (t[key] !== undefined) el.textContent = t[key];
-    });
-    select.value = code;
-    try { localStorage.setItem("nf-lang", code); } catch (e) {}
-    syncToggleLabel();
-  }
-
-  select.addEventListener("change", function () { applyLang(select.value); });
-
-  /* Chart: data is rendered only when non-empty */
-  const data = [
-    { day: "Mon", ok: 412, fail: 6 }, { day: "Tue", ok: 438, fail: 4 },
-    { day: "Wed", ok: 401, fail: 11 }, { day: "Thu", ok: 456, fail: 3 },
-    { day: "Fri", ok: 468, fail: 7 }, { day: "Sat", ok: 190, fail: 1 },
+  var DATA = [
+    { day: "Mon", ok: 412, fail: 6 },
+    { day: "Tue", ok: 438, fail: 4 },
+    { day: "Wed", ok: 401, fail: 11 },
+    { day: "Thu", ok: 456, fail: 3 },
+    { day: "Fri", ok: 468, fail: 7 },
+    { day: "Sat", ok: 190, fail: 1 },
     { day: "Sun", ok: 176, fail: 2 }
   ];
-  const svg = document.getElementById("chart");
-  const card = document.getElementById("chartCard");
-  const emptyMsg = card.querySelector(".chart-empty");
-  const toggle = document.getElementById("toggleData");
-  let showEmpty = false;
 
-  function renderChart(rows) {
-    const W = 560, H = 240, pad = 28;
-    const max = Math.max.apply(null, rows.map(function (r) { return r.ok + r.fail; }));
-    const slot = (W - pad * 2) / rows.length;
-    const bw = slot * 0.6;
-    let out = "";
-    rows.forEach(function (r, i) {
-      const x = pad + i * slot + (slot - bw) / 2;
-      const hOk = ((r.ok) / max) * (H - pad * 2);
-      const hFail = ((r.fail) / max) * (H - pad * 2);
-      const yOk = H - pad - hOk;
-      out += '<rect class="bar-ok" x="' + x.toFixed(1) + '" y="' + yOk.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hOk.toFixed(1) + '"><title>' + r.day + ': ' + r.ok + ' ok</title></rect>';
-      out += '<rect class="bar-fail" x="' + x.toFixed(1) + '" y="' + (yOk - hFail).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hFail.toFixed(1) + '"><title>' + r.day + ': ' + r.fail + ' failed</title></rect>';
-      out += '<text class="chart-axis" x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r.day + '</text>';
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* Mobile navigation: a disclosure button that toggles a list. Escape closes it and returns focus. */
+  function initNav() {
+    var toggle = document.querySelector(".menu-toggle");
+    var nav = document.getElementById("site-nav");
+    var label = document.querySelector(".menu-toggle-label");
+    if (!toggle || !nav) { return; }
+
+    function setOpen(open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (label) { label.textContent = open ? "Close" : "Menu"; }
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
-    svg.innerHTML = out;
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) { setOpen(false); }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    /* Leaving the mobile breakpoint: the desktop nav is always visible, so reset state. */
+    var desktop = window.matchMedia("(min-width: 768px)");
+    desktop.addEventListener("change", function (event) {
+      if (event.matches) { setOpen(false); }
+    });
   }
 
-  function syncChart() {
-    card.classList.toggle("is-empty", showEmpty);
-    emptyMsg.hidden = !showEmpty;
-    if (showEmpty) { svg.innerHTML = ""; } else { renderChart(data); }
-    svg.setAttribute("aria-hidden", showEmpty ? "true" : "false");
+  /* Hero image: when the file fails to load, swap in an inline fallback that keeps the alt text
+     readable. The broken-image icon never shows because the <img> is removed. */
+  function initImageFallbacks() {
+    document.querySelectorAll("img[data-fallback]").forEach(function (img) {
+      function swap() {
+        var box = document.createElement("div");
+        box.className = "image-fallback";
+        box.setAttribute("role", "img");
+        box.setAttribute("aria-label", img.alt);
+        var strong = document.createElement("strong");
+        strong.textContent = "Preview unavailable";
+        var text = document.createElement("span");
+        text.textContent = img.getAttribute("data-fallback");
+        box.appendChild(strong);
+        box.appendChild(text);
+        img.replaceWith(box);
+      }
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) {
+        swap();
+      } else {
+        img.addEventListener("error", swap, { once: true });
+      }
+    });
   }
 
-  function syncToggleLabel() {
-    const t = dict[html.lang] || dict.en;
-    toggle.textContent = showEmpty ? (t.insShowBtn || "Show sample data") : (t.insEmptyBtn || "Show empty state");
-    toggle.setAttribute("aria-pressed", String(showEmpty));
+  /* Chart: builds SVG bars from DATA. The empty state hides the bars and shows a message. */
+  function initChart() {
+    var card = document.getElementById("chart-card");
+    var groups = document.getElementById("chart-bars");
+    var empty = document.getElementById("chart-empty");
+    var toggle = document.getElementById("toggle-data");
+    if (!card || !groups || !empty || !toggle) { return; }
+
+    var W = 560;
+    var H = 240;
+    var PAD = 32;
+    var max = Math.max.apply(null, DATA.map(function (d) { return d.ok + d.fail; }));
+    var slot = (W - PAD * 2) / DATA.length;
+    var barWidth = slot * 0.6;
+    var plotHeight = H - PAD * 2;
+
+    function el(name, attrs, text) {
+      var node = document.createElementNS(SVG_NS, name);
+      Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+      if (text !== undefined) { node.textContent = text; }
+      return node;
+    }
+
+    function renderBars() {
+      groups.textContent = "";
+      DATA.forEach(function (d, i) {
+        var x = PAD + i * slot + (slot - barWidth) / 2;
+        var okH = (d.ok / max) * plotHeight;
+        var failH = (d.fail / max) * plotHeight;
+        var okY = H - PAD - okH;
+        groups.appendChild(el("rect", { class: "chart-bar-ok", x: x.toFixed(1), y: okY.toFixed(1), width: barWidth.toFixed(1), height: okH.toFixed(1), rx: 4 }));
+        groups.appendChild(el("rect", { class: "chart-bar-fail", x: x.toFixed(1), y: (okY - failH).toFixed(1), width: barWidth.toFixed(1), height: failH.toFixed(1), rx: 4 }));
+        groups.appendChild(el("text", { class: "chart-axis", x: (x + barWidth / 2).toFixed(1), y: H - 10, "text-anchor": "middle" }, d.day));
+      });
+    }
+
+    function setEmpty(isEmpty) {
+      card.classList.toggle("is-empty", isEmpty);
+      empty.hidden = !isEmpty;
+      if (isEmpty) {
+        groups.textContent = "";
+      } else {
+        renderBars();
+      }
+      toggle.setAttribute("aria-pressed", String(isEmpty));
+      toggle.textContent = isEmpty ? "Show sample data" : "Show empty state";
+    }
+
+    toggle.addEventListener("click", function () {
+      setEmpty(toggle.getAttribute("aria-pressed") !== "true");
+    });
+
+    setEmpty(false);
   }
 
-  toggle.addEventListener("click", function () {
-    showEmpty = !showEmpty;
-    syncChart();
-    syncToggleLabel();
-  });
+  /* Scroll reveal: an IntersectionObserver adds .is-visible once. Unobserves after reveal, so
+     there is no scroll listener running for the life of the page. */
+  function initReveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (!items.length) { return; }
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (node) { node.classList.add("is-visible"); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    items.forEach(function (node) { observer.observe(node); });
+  }
 
-  let initial = "en";
-  try { initial = localStorage.getItem("nf-lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
-  if (!dict[initial]) initial = "en";
-  applyLang(initial);
-  syncChart();
+  /* Trial form: validates, shows loading on the button, and shows an error with a retry
+     when submission fails. The endpoint comes from data-endpoint; if it is empty (static hosting),
+     the submit fails and the error state is what the visitor sees. */
+  function initTrialForm() {
+    var form = document.getElementById("trial-form");
+    if (!form) { return; }
+
+    var email = document.getElementById("email");
+    var emailError = document.getElementById("email-error");
+    var submit = document.getElementById("submit");
+    var label = submit.querySelector(".btn-label");
+    var status = document.getElementById("form-status");
+    var errorBox = document.getElementById("form-error");
+    var retry = document.getElementById("retry");
+    var endpoint = form.getAttribute("data-endpoint") || "";
+
+    function validate() {
+      var value = email.value.trim();
+      var ok = EMAIL_RE.test(value);
+      email.setAttribute("aria-invalid", ok ? "false" : "true");
+      emailError.hidden = ok;
+      emailError.textContent = ok ? "" : (value ? "That address does not look valid. Check for typos." : "Enter your work email to continue.");
+      return ok;
+    }
+
+    function setLoading(loading) {
+      submit.classList.toggle("is-loading", loading);
+      submit.disabled = loading;
+      submit.setAttribute("aria-busy", String(loading));
+      label.textContent = loading ? "Starting your trial…" : "Start free trial";
+      email.disabled = loading;
+      status.textContent = loading ? "Sending your sign-in link." : "";
+    }
+
+    function showError(on) {
+      errorBox.hidden = !on;
+      status.textContent = on ? "" : status.textContent;
+    }
+
+    /* Timeout keeps a stalled request from leaving the button in the loading state forever. */
+    function send(address) {
+      if (!endpoint) {
+        return Promise.reject(new Error("No trial endpoint is configured for this page."));
+      }
+      var controller = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) { controller.abort(); } }, 10000);
+      return fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: address }),
+        signal: controller ? controller.signal : undefined
+      }).then(function (response) {
+        if (!response.ok) { throw new Error("HTTP " + response.status); }
+        return response;
+      }).finally(function () { clearTimeout(timer); });
+    }
+
+    function attempt() {
+      var address = email.value.trim();
+      showError(false);
+      setLoading(true);
+      send(address).then(function () {
+        setLoading(false);
+        status.textContent = "Check " + address + " for your sign-in link.";
+        form.reset();
+      }).catch(function () {
+        setLoading(false);
+        showError(true);
+        retry.focus();
+      });
+    }
+
+    email.addEventListener("blur", function () {
+      if (email.value) { validate(); }
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!validate()) {
+        email.focus();
+        return;
+      }
+      attempt();
+    });
+
+    retry.addEventListener("click", attempt);
+  }
+
+  /* Boot: run each module once the DOM is ready. */
+  function boot() {
+    document.documentElement.classList.add("js");
+    initNav();
+    initImageFallbacks();
+    initChart();
+    initReveal();
+    initTrialForm();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
