@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NimbusFlow — Workflow automation that runs while you sleep</title>
+  <meta name="description" content="NimbusFlow connects your apps, schedules jobs and alerts your team when something drifts. Start free.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="NimbusFlow home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 19a5 5 0 0 1-.6-9.96A7 7 0 0 1 20 10.5 4.5 4.5 0 0 1 21 19H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 23l3-3 3 3" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>NimbusFlow</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#insights" data-i18n="navInsights">Insights</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+    </nav>
+    <div class="header-controls">
+      <label class="visually-hidden" for="lang" data-i18n="langLabel">Language</label>
+      <select id="lang" class="lang-select">
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="ar">العربية</option>
+      </select>
+      <a class="btn btn-primary btn-sm" href="#pricing" data-i18n="ctaStart">Start free</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">Automation for operations teams</p>
+        <h1 data-i18n="heroTitle">Your workflows run on schedule. Your team hears about the exceptions.</h1>
+        <p class="lede" data-i18n="heroLede">NimbusFlow connects the tools you already use, runs jobs on a schedule or on events, and posts to Slack or email only when a number drifts out of range.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing" data-i18n="ctaStart">Start free</a>
+          <a class="btn btn-ghost" href="#features" data-i18n="ctaTour">See how it works</a>
+        </div>
+        <ul class="trust" aria-label="Integrations">
+          <li>Shopify</li><li>Postgres</li><li>Stripe</li><li>HubSpot</li><li>Google Sheets</li>
+        </ul>
+      </div>
+
+      <figure class="hero-visual">
+        <div class="media" id="heroMedia">
+          <div class="media-fallback" role="img" aria-label="Abstract workflow diagram">
+            <svg viewBox="0 0 400 260" aria-hidden="true">
+              <g fill="none" stroke="#2dd4bf" stroke-width="2" opacity=".8">
+                <path d="M40 60 H150 Q170 60 170 80 V120"/><path d="M40 200 H150 Q170 200 170 180 V140"/>
+                <path d="M170 130 H250 Q270 130 270 110 V80"/><path d="M270 130 H360"/>
+              </g>
+              <g fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5">
+                <rect x="20" y="46" width="40" height="28" rx="6"/><rect x="20" y="186" width="40" height="28" rx="6"/>
+                <rect x="150" y="116" width="40" height="28" rx="6"/><rect x="250" y="66" width="40" height="28" rx="6"/>
+                <rect x="340" y="116" width="40" height="28" rx="6"/>
+              </g>
+            </svg>
+          </div>
+          <img src="assets/does-not-exist.png" alt="Dashboard preview showing a nightly sync job" onerror="this.parentElement.classList.add('is-broken')">
+        </div>
+        <figcaption data-i18n="heroCaption">Nightly sync: 14,209 orders reconciled, 3 flagged for review.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title" data-i18n="featTitle">Built for the messy middle between tools</h2>
+      <div class="cards">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h6l2-5 2 10 2-5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 data-i18n="f1h">Threshold alerts</h3>
+          <p data-i18n="f1p">Set a band around any metric. You get one message when it leaves the band, not one per run.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3 data-i18n="f2h">Timezone-aware schedules</h3>
+          <p data-i18n="f2p">Run the Berlin invoice export at 06:00 CET and the Dubai stock count at 06:00 GST, from one workflow.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v4H5zM5 15h14v4H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v6" stroke="currentColor" stroke-width="2"/></svg>
+          <h3 data-i18n="f3h">Run history you can audit</h3>
+          <p data-i18n="f3p">Every step stores its input and output hash, so you can show an auditor exactly what changed and when.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="insights" aria-labelledby="insights-title">
+      <div class="insights-head">
+        <h2 id="insights-title" data-i18n="insTitle">Weekly run volume</h2>
+        <div class="toggle-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="toggleData" aria-pressed="false" data-i18n="insEmptyBtn">Show empty state</button>
+        </div>
+      </div>
+      <div class="chart-card" id="chartCard" aria-live="polite">
+        <div class="chart-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <svg id="chart" class="chart" role="img" aria-labelledby="chartTitle chartDesc" viewBox="0 0 560 240" preserveAspectRatio="none"></svg>
+        <p class="chart-empty" hidden data-i18n="insEmpty">No runs in this period yet. Connect a source to see volume here.</p>
+        <title id="chartTitle">Weekly run volume</title>
+        <desc id="chartDesc" data-i18n="insDesc">Bar chart of successful and failed workflow runs for the last seven days.</desc>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" data-i18n="priceTitle">Start with the free plan</h2>
+      <div class="pricing">
+        <div class="plan">
+          <h3 data-i18n="planFree">Free</h3>
+          <p class="price">€0</p>
+          <p data-i18n="planFreeP">2 workflows, 1,000 runs a month, email alerts.</p>
+          <a class="btn btn-primary" href="#top" data-i18n="ctaStart">Start free</a>
+        </div>
+        <div class="plan plan-featured">
+          <h3 data-i18n="planTeam">Team</h3>
+          <p class="price">€29<span data-i18n="perMonth">/ month</span></p>
+          <p data-i18n="planTeamP">Unlimited workflows, Slack alerts, 90-day audit log.</p>
+          <a class="btn btn-primary" href="#top" data-i18n="ctaStart">Start free</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stress" aria-labelledby="stress-title">
+      <h2 id="stress-title" data-i18n="stressTitle">Product name stress sample</h2>
+      <article class="product-card">
+        <h3 class="product-name" data-i18n="stressName">Nightly reconciliation for multi-region Shopify and Stripe settlements, EU/UK/US</h3>
+        <p data-i18n="stressBody">Runs at 02:30 local time for each region and writes a diff to Google Sheets.</p>
+        <button type="button" class="btn btn-primary" data-i18n="stressBtn">Schedule Abrechnungsabgleich für alle Regionen</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 NimbusFlow GmbH. <span data-i18n="footerNote">Hosted on GitHub Pages.</span></p>
+  </footer>
+</body>
+</html>
